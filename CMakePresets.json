@@ -1,60 +1,204 @@
 {
-    "version": 4,
-    "include": [
-        "cmake/msvc.json"
-    ],
-    "configurePresets": [
-        {
-            "name": "Qt6",
-            "hidden": true,
-            "cacheVariables": {
-                "CMAKE_PREFIX_PATH": "${sourceParentDir}/CPPLib/lib/QtSuoerStatic_md6.5.3;${sourceParentDir}/../CPPLib/lib/QtSuoerStatic_md6.5.3"
-            }
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "conf-common",
+      "description": "General settings that apply to all configurations",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/install/${presetName}"
+    },
+    {
+      "name": "conf-gcc-common",
+      "hidden": true,
+      "inherits": "conf-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc.exe",
+        "CMAKE_CXX_COMPILER": "g++.exe",
+        "CMAKE_CONFIGURATION_TYPES": "Release;Debug"
+      }
+    },
+    {
+      "name": "conf-msvc-cl-common",
+      "hidden": true,
+      "inherits": "conf-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl.exe",
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_CONFIGURATION_TYPES": "Release;Debug"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "conf-msvc-clang-common",
+      "hidden": true,
+      "inherits": "conf-common",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl.exe",
+        "CMAKE_CXX_COMPILER": "clang-cl.exe",
+        "CMAKE_CONFIGURATION_TYPES": "Release;Debug"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "ninja-msvc-x86-base",
+      "inherits": "conf-msvc-cl-common",
+      "hidden": true,
+      "generator": "Ninja Multi-Config",
+      "architecture": {
+        "value": "x86",
+        "strategy": "external"
+      },
+      "toolset": {
+        "value": "host=x86",
+        "strategy": "external"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-x86",
+          "enableMicrosoftCodeAnalysis": true
         },
-        {
-            "name": "OpenSSL",
-            "hidden": true,
-            "cacheVariables": {
-                "OPENSSL_ROOT_DIR": "C:/OpenSSL-Win64"
-            }
-        },
-        {
-            "name": "ninja-msvc-x64",
-            "hidden": false,
-            "inherits": [
-                "ninja-msvc-x64-base",
-                "Qt6"
-            ]
-        },
-        {
-            "name": "visual-studio-2022-x64",
-            "hidden": false,
-            "inherits": [
-                "visual-studio-17-x64-base",
-                "Qt6"
-            ]
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
         }
-    ],
-    "buildPresets": [
-        {
-            "name": "ninja-msvc-x64-debug",
-            "configurePreset": "ninja-msvc-x64",
-            "configuration": "Debug"
+      }
+    },
+    {
+      "name": "ninja-msvc-x64-base",
+      "inherits": "conf-msvc-cl-common",
+      "hidden": true,
+      "generator": "Ninja Multi-Config",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "toolset": {
+        "value": "host=x64",
+        "strategy": "external"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-x64"
         },
-        {
-            "name": "ninja-msvc-x64-release",
-            "configurePreset": "ninja-msvc-x64",
-            "configuration": "Release"
-        },
-        {
-            "name": "visual-studio-2022-x64-debug",
-            "configurePreset": "visual-studio-2022-x64",
-            "configuration": "Debug"
-        },
-        {
-            "name": "visual-studio-2022-x64-release",
-            "configurePreset": "visual-studio-2022-x64",
-            "configuration": "Release"
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio 64"
         }
-    ]
+      }
+    },
+    {
+      "name": "ninja-msvc-clang-x64-base",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "inherits": "conf-msvc-clang-common",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "toolset": {
+        "value": "host=x64",
+        "strategy": "external"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-clang-x64"
+        },
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio 64 Clang"
+        }
+      }
+    },
+    {
+      "name": "ninja-msvc-arm64-base",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "inherits": "conf-msvc-cl-common",
+      "architecture": {
+        "value": "arm64",
+        "strategy": "external"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-arm64"
+        },
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio arm64"
+        }
+      }
+    },
+    {
+      "name": "ninja-msvc-arm64ec-base",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "inherits": "conf-msvc-cl-common",
+      "architecture": {
+        "value": "arm64ec",
+        "strategy": "external"
+      },
+      "environment": {
+        "CXXFLAGS": "/arm64EC",
+        "CFLAGS": "/arm64EC"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-arm64"
+        },
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio arm64"
+        }
+      }
+    },
+    {
+      "name": "visual-studio-17-x64-base",
+      "generator": "Visual Studio 17 2022",
+      "hidden": true,
+      "inherits": "conf-msvc-cl-common",
+      "toolset": "host=x64",
+      "architecture": "x64",
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-x64"
+        },
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio 64"
+        }
+      }
+    },
+    {
+      "name": "visual-studio-17-x86-base",
+      "generator": "Visual Studio 17 2022",
+      "hidden": true,
+      "inherits": "conf-msvc-cl-common",
+      "toolset": "host=x86",
+      "architecture": "x86",
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": "Windows",
+          "intelliSenseMode": "windows-msvc-x86"
+        },
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
+        }
+      }
+    },
+    {
+      "name": "ninja-gcc-base",
+      "generator": "Ninja Multi-Config",
+      "hidden": true,
+      "inherits": "conf-gcc-common"
+    }
+  ]
 }
