@@ -10,30 +10,24 @@ QT_BEGIN_NAMESPACE
 
 using namespace Qt::StringLiterals;
 
-#ifdef USE_SQLITE_PLUGIN_NAME
-#define PLUGIN_CLASS_NAME QSQLiteDriverPlugin
-#else
-#define PLUGIN_CLASS_NAME QSQLCipherDriverPlugin
-#endif
-
-class PLUGIN_CLASS_NAME : public QSqlDriverPlugin
+class QSQLCipherDriverPlugin : public QSqlDriverPlugin
 {
     Q_OBJECT
     Q_PLUGIN_METADATA(IID "org.qt-project.Qt.QSqlDriverFactoryInterface" FILE "sqlcipher.json")
 
 public:
-    PLUGIN_CLASS_NAME();
+    QSQLCipherDriverPlugin();
 
     QSqlDriver* create(const QString &) override;
 };
 
-PLUGIN_CLASS_NAME::PLUGIN_CLASS_NAME()
+QSQLCipherDriverPlugin::QSQLCipherDriverPlugin()
     : QSqlDriverPlugin()
 {
     register_qt_vfs();
 }
 
-QSqlDriver* PLUGIN_CLASS_NAME::create(const QString &name)
+QSqlDriver* QSQLCipherDriverPlugin::create(const QString &name)
 {
     if (name == "QSQLCIPHER"_L1 || name == "QSQLITE"_L1) {
         QSQLiteDriver* driver = new QSQLiteDriver();

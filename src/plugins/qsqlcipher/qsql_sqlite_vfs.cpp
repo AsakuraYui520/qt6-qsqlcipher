@@ -7,7 +7,8 @@
 #include <QFile>
 
 #include <limits.h> // defines PATH_MAX on unix
-#include <sqlite3.h>
+#include "sqlcipher_prefix.h"
+#include "sqlite3.h"
 #include <stdio.h> // defines FILENAME_MAX everywhere
 
 #ifndef PATH_MAX

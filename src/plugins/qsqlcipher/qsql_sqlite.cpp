@@ -29,7 +29,8 @@
 # include <unistd.h>
 #endif
 
-#include <sqlite3.h>
+#include "sqlcipher_prefix.h"
+#include "sqlite3.h"
 #include <functional>
 
 Q_DECLARE_OPAQUE_POINTER(sqlite3*)
@@ -40,11 +41,12 @@ Q_DECLARE_METATYPE(sqlite3_stmt*)
 
 QT_BEGIN_NAMESPACE
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
-Q_STATIC_LOGGING_CATEGORY(lcSqlite, "qt.sql.sqlite")
-#else
-static const QLoggingCategory lcSqlite("qt.sql.sqlite");
+#if QT_VERSION < QT_VERSION_CHECK(6, 9, 0)
+    #define Q_STATIC_LOGGING_CATEGORY(name, ...) \
+        static Q_LOGGING_CATEGORY(name, __VA_ARGS__)
 #endif
+
+Q_STATIC_LOGGING_CATEGORY(lcSqlite, "qt.sql.sqlite")
 
 using namespace Qt::StringLiterals;
 
