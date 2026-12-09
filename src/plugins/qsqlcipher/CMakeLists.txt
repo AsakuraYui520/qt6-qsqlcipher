@@ -98,6 +98,13 @@ set_source_files_properties(
     PROPERTIES COMPILE_OPTIONS "${qsqlcipher_prefix_option}"
 )
 
+if(WIN32)
+    qt_internal_extend_target(QSQLCipherDriverPlugin
+        LIBRARIES
+            bcrypt
+    ) 
+endif()
+
 qt_internal_extend_target(QSQLCipherDriverPlugin CONDITION CMAKE_BUILD_TYPE STREQUAL Release
     DEFINES
         NDEBUG
