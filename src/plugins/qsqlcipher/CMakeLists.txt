@@ -33,8 +33,8 @@ qt_internal_add_plugin(${qsqlcipher_plugin_name}
 ## Scopes:
 #####################################################################
 
-set(libtomcrypt_sources "")
-set(libtomcrypt_include_dir "")
+set(minicrypt_sources "")
+set(minicrypt_include_dir "")
 
 if(USE_OPENSSL)
     qt_internal_extend_target(${qsqlcipher_plugin_name}
@@ -44,13 +44,19 @@ if(USE_OPENSSL)
     )
     set(SQLCIPHER_CRYPTO_TYPE SQLCIPHER_CRYPTO_OPENSSL)
 else ()
-    set(libtomcrypt_dir "../../../3rdparty/libtomcrypt")
-    include(${libtomcrypt_dir}/sources.cmake)
-    foreach (source_file ${SOURCES})
-        set(real_source_file "${libtomcrypt_dir}/${source_file}")
-        list(APPEND libtomcrypt_sources ${real_source_file})
-    endforeach ()
-    set(libtomcrypt_include_dir "${libtomcrypt_dir}/src/headers")
+    set(minicrypt_dir "../../../3rdparty/minicrypt")
+    set(minicrypt_sources
+        ${minicrypt_dir}/mc_aes.c
+        ${minicrypt_dir}/mc_aesni.c
+        ${minicrypt_dir}/mc_aes_arm64.c
+        ${minicrypt_dir}/mc_hash.c
+        ${minicrypt_dir}/mc_hmac.c
+        ${minicrypt_dir}/mc_pbkdf2.c
+        ${minicrypt_dir}/mc_prng.c
+        ${minicrypt_dir}/mc_random.c
+        ${minicrypt_dir}/mc_registry.c
+    )
+    set(minicrypt_include_dir "${minicrypt_dir}")
     set(SQLCIPHER_CRYPTO_TYPE SQLCIPHER_CRYPTO_LIBTOMCRYPT)
 endif ()
 
@@ -60,7 +66,7 @@ qt_disable_warnings(${qsqlcipher_plugin_name})
 qt_internal_extend_target(${qsqlcipher_plugin_name}
     SOURCES
         ../../../3rdparty/sqlcipher/sqlite3.c
-        ${libtomcrypt_sources}
+        ${minicrypt_sources}
     DEFINES
         ${SQLCIPHER_CRYPTO_TYPE}
         SQLITE_TEMP_STORE=2
@@ -80,7 +86,7 @@ qt_internal_extend_target(${qsqlcipher_plugin_name}
         SQLITE_OMIT_COMPLETE
     INCLUDE_DIRECTORIES
         ../../../3rdparty/sqlcipher/
-        ${libtomcrypt_include_dir}
+        ${minicrypt_include_dir}
 )
 
 qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION CMAKE_BUILD_TYPE STREQUAL Release
@@ -91,6 +97,16 @@ qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION CMAKE_BUILD_TYPE S
 qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION NOT QT_FEATURE_largefile
     DEFINES
         SQLITE_DISABLE_LFS
+)
+
+qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION QT_FEATURE_localtime_r
+    DEFINES
+        HAVE_LOCALTIME_R=1
+)
+
+qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION QT_FEATURE_localtime_s
+   DEFINES
+        HAVE_LOCALTIME_S=1
 )
 
 qt_internal_extend_target(${qsqlcipher_plugin_name} CONDITION QT_FEATURE_posix_fallocate

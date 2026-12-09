@@ -3,6 +3,8 @@
 
 cmake_minimum_required(VERSION 3.16)
 
+set(QT_NO_PACKAGE_VERSION_INCOMPATIBLE_WARNING ON)
+
 include(.cmake.conf)
 project(QSQLCipherDriverPlugin
     VERSION "${QT_REPO_MODULE_VERSION}"
@@ -13,7 +15,7 @@ project(QSQLCipherDriverPlugin
 
 option(USE_OPENSSL "Use openssl library" OFF)
 
-find_package(Qt6 ${PROJECT_VERSION} CONFIG REQUIRED COMPONENTS BuildInternals Sql)
+find_package(Qt6 CONFIG REQUIRED COMPONENTS BuildInternals Sql)
 
 if(USE_OPENSSL)
     find_package(OpenSSL REQUIRED)
