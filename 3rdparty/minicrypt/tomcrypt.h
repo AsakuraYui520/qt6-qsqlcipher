@@ -47,6 +47,12 @@ typedef mc_hash_state  hash_state;
 #define hmac_process        mc_hmac_process
 #define hmac_done           mc_hmac_done
 
+#define fortuna_start       mc_fortuna_start
+#define fortuna_add_entropy mc_fortuna_add_entropy
+#define fortuna_ready       mc_fortuna_ready
+#define fortuna_read        mc_fortuna_read
+#define fortuna_done        mc_fortuna_done
+
 #define pkcs_5_alg2         mc_pbkdf2
 #define rng_get_bytes       mc_rng_get_bytes
 
