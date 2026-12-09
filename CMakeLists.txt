@@ -25,4 +25,5 @@ if(NOT TARGET Qt::Sql)
     message(NOTICE "Skipping the build as the condition \"TARGET Qt::Sql\" is not met.")
     return()
 endif()
+
 qt_build_repo()

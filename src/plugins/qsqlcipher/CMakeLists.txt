@@ -19,6 +19,7 @@ qt_internal_add_plugin(${qsqlcipher_plugin_name}
     PLUGIN_TYPE sqldrivers
     SOURCES
         qsql_sqlite.cpp qsql_sqlite_p.h
+        qsql_sqlite_vfs.cpp qsql_sqlite_vfs_p.h
         smain.cpp
     DEFINES
         QT_NO_CAST_FROM_ASCII
@@ -64,6 +65,9 @@ qt_internal_extend_target(${qsqlcipher_plugin_name}
         ${SQLCIPHER_CRYPTO_TYPE}
         SQLITE_TEMP_STORE=2
         SQLITE_HAS_CODEC
+        SQLITE_EXTRA_INIT_MUTEXED=sqlcipher_extra_init
+        SQLITE_EXTRA_INIT=sqlcipher_extra_init
+        SQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown
         SQLITE_ENABLE_COLUMN_METADATA
         SQLITE_ENABLE_FTS3
         SQLITE_ENABLE_FTS3_PARENTHESIS
