@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* AES fast path for AArch64 using the ARMv8 Cryptographic Extensions
  * (AESE/AESD/AESMC/AESIMC).  Runtime detection picks the hardware path when
  * the CPU reports the crypto feature; otherwise the portable C code in

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* AES-128/192/256 block cipher and CBC mode helpers. */
 #include "minicrypt.h"
 #include "mc_aes_tab.h"

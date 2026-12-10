@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Compatibility header used by SQLCipher's crypto_libtomcrypt.c.
  *
  * minicrypt implements the small subset of the libtomcrypt API that SQLCipher

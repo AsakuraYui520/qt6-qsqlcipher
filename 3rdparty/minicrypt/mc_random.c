@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Operating system entropy source and secure memory wipe. */
 #include "minicrypt.h"
 

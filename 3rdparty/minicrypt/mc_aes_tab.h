@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 #ifndef MC_AES_TAB_H
 #define MC_AES_TAB_H
 

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Cipher descriptor table and registry. */
 #include <string.h>
 #include "minicrypt.h"

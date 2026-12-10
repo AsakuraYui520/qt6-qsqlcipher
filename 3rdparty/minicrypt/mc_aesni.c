@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Optional AES-NI implementation.  Selected at run time through CPUID and
  * only used when the CPU reports the AES instruction set; the portable C
  * implementation in mc_aes.c remains the fallback. */

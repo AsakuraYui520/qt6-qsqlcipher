@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* minicrypt - minimal cryptographic primitives used by SQLCipher
  * Only the algorithms required by the SQLCipher codec provider are provided:
  * AES-256-CBC, SHA-1/SHA-256/SHA-512, HMAC, PBKDF2 and a Fortuna style CSPRNG.

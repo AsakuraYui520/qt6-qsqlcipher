@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Generate sqlcipher_prefix.h for the SQLCipher amalgamation.
 
 The QSQLCipher plugin embeds a full SQLite/SQLCipher amalgamation and is

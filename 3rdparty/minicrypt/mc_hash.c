@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* SHA-1, SHA-256 and SHA-512 (FIPS 180-4). */
 #include <string.h>
 #include "minicrypt.h"

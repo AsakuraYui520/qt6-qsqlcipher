@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* HMAC (RFC 2104) over the hashes provided by minicrypt. */
 #include <string.h>
 #include "minicrypt.h"

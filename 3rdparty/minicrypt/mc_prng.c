@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* Fortuna style CSPRNG: SHA-256 reseeding, AES-256-CTR output. */
 #include <string.h>
 #include "minicrypt.h"

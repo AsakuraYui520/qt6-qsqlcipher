@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* PBKDF2 (PKCS#5 v2.0, RFC 2898) with HMAC-SHA1/256/512.
  *
  * The HMAC ipad/opad states are computed once per call and copied for every
